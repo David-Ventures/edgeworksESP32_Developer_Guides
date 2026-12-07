@@ -7,7 +7,7 @@
 #define ON  1
 #define OFF 0
 
-static void hello_task(void *arg);
+static void interactiveLED_task(void *arg);
 static bool ledON = false;
 static char input[5] = {0};
 
@@ -17,12 +17,12 @@ void app_main(void){
     gpio_set_direction(LED_PIN, GPIO_MODE_OUTPUT);
 
     gpio_set_level(LED_PIN, OFF);
-    printf("Hello Loop started!\n");
-    // Create the Hello task
+    printf("interactiveLED Loop started!\n");
+    // Create the interactiveLED task
 
     xTaskCreate(
-        hello_task,
-        "hello_task",
+        interactiveLED_task,
+        "interactiveLED_task",
         2048,
         NULL,
         5,
@@ -30,7 +30,7 @@ void app_main(void){
     );
 }
 
-static void hello_task(void *arg)
+static void interactiveLED_task(void *arg)
 {
     while (1)
     {
